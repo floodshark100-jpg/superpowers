@@ -76,6 +76,21 @@ doesn't exist on `main` until it's merged.
    rating) or teams with no history, and their numbers are the least reliable. Then state the
    calibration status and that no odds were pulled (or the credits used).
 
+## Updating the dashboard artifact
+
+The dashboard (https://claude.ai/artifact/VNd31XkdYxxnc8r7YYb7GL, slug
+`e5c4b572-fd6e-45dd-8134-025cecb957f1`) reads every date from its data, so an update never
+touches the page:
+
+1. `& $py -m cbbsim dashboard --date D` (D = today). It refreshes results, simulates D and the
+   day after, and writes `dashboard_cbb/today.json`, `tomorrow.json`, `recent.json`, `checks.json`.
+2. Upload the four files to the artifact, then point datasets `today`, `tomorrow`, `recent` and
+   `checks` at the new urls with `updated.at` set to now (one write, each with its `ifVersion`).
+3. Delete the uploads they replaced, and read the page's check before reporting.
+
+"Today" is the session's date: a day whose games haven't finished has no results yet, so
+`recent` covers the seven days before D.
+
 ## Pulling odds (only after your human partner approves the cost)
 
 ```powershell
