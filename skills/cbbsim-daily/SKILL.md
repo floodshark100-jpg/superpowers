@@ -83,10 +83,15 @@ The dashboard (https://claude.ai/artifact/VNd31XkdYxxnc8r7YYb7GL, slug
 touches the page:
 
 1. `& $py -m cbbsim dashboard --date D` (D = today). It refreshes results, simulates D and the
-   day after, and writes `dashboard_cbb/today.json`, `tomorrow.json`, `recent.json`, `checks.json`.
-2. Upload the four files to the artifact, then point datasets `today`, `tomorrow`, `recent` and
-   `checks` at the new urls with `updated.at` set to now (one write, each with its `ifVersion`).
+   day after, and writes `dashboard_cbb/today.json`, `tomorrow.json`, `recent.json`, `checks.json`,
+   `teams.json` (season points per game for and against, per team).
+2. Upload the five files to the artifact, then point datasets `today`, `tomorrow`, `recent`,
+   `checks` and `teams` at the new urls with `updated.at` set to now (one write, each with its
+   `ifVersion`).
 3. Delete the uploads they replaced, and read the page's check before reporting.
+
+A scheduled task ("Daily cbbsim dashboard refresh", 4:58 am Eastern) does this every morning in
+a fresh cloud session.
 
 "Today" is the session's date: a day whose games haven't finished has no results yet, so
 `recent` covers the seven days before D.
