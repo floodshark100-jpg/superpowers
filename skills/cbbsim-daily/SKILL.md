@@ -83,12 +83,16 @@ The dashboard (https://claude.ai/artifact/VNd31XkdYxxnc8r7YYb7GL, slug
 touches the page:
 
 1. `& $py -m cbbsim dashboard --date D` (D = today). It refreshes results, simulates D and the
-   day after, and writes `dashboard_cbb/today.json`, `tomorrow.json`, `recent.json`, `checks.json`,
-   `teams.json` (season points per game for and against, per team).
-2. Upload the five files to the artifact, then point datasets `today`, `tomorrow`, `recent`,
-   `checks` and `teams` at the new urls with `updated.at` set to now (one write, each with its
-   `ifVersion`).
+   day after, records D's picks and grades finished ones in `data/cbb_pick_log.csv`, and writes
+   `dashboard_cbb/today.json`, `tomorrow.json`, `recent.json`, `checks.json`, `teams.json`
+   (season points per game for and against, per team), `daily.json` (win-loss record by day and
+   the running total) and `picks.json` (every graded pick).
+2. Upload the seven files to the artifact, then point datasets `today`, `tomorrow`, `recent`,
+   `checks`, `teams`, `daily` and `picks` at the new urls with `updated.at` set to now (one
+   write, each with its `ifVersion`).
 3. Delete the uploads they replaced, and read the page's check before reporting.
+4. Commit `data/cbb_pick_log.csv` on the `cbbsim` branch and push it: the record lives in that
+   file. A graded pick is never rewritten, so the record is what was published before tip-off.
 
 A scheduled task ("Daily cbbsim dashboard refresh", 4:58 am Eastern) does this every morning in
 a fresh cloud session.
